@@ -1,0 +1,38 @@
+<div class="form-container">
+  <form [formGroup]="formulario" (ngSubmit)="enviar()">
+    
+    <!-- Destino -->
+    <label>Destino:</label>
+    <select formControlName="destino" [ngClass]="{'invalido': f['destino'].invalid && f['destino'].touched}">
+      <option value="">Selecione...</option>
+      <option *ngFor="let destino of destinos" [value]="destino">{{ destino }}</option>
+    </select>
+    <div *ngIf="f['destino'].invalid && f['destino'].touched" class="erro">Destino é obrigatório.</div>
+
+    <!-- Data de Ida -->
+    <label>Data de Ida:</label>
+    <input type="date" formControlName="dataIda" [ngClass]="{'invalido': f['dataIda'].invalid && f['dataIda'].touched}">
+    <div *ngIf="f['dataIda'].invalid && f['dataIda'].touched" class="erro">Data de ida é obrigatória.</div>
+
+    <!-- Data de Volta -->
+    <label>Data de Volta:</label>
+    <input type="date" formControlName="dataVolta" [ngClass]="{'invalido': (f['dataVolta'].invalid || dataVoltaInvalida()) && f['dataVolta'].touched}">
+    <div *ngIf="f['dataVolta'].invalid && f['dataVolta'].touched" class="erro">Data de volta é obrigatória.</div>
+    <div *ngIf="dataVoltaInvalida()" class="erro">Data de volta deve ser posterior à data de ida.</div>
+
+    <!-- Passageiros -->
+    <label>Número de Passageiros:</label>
+    <input type="number" formControlName="passageiros" [ngClass]="{'invalido': f['passageiros'].invalid && f['passageiros'].touched}">
+    <div *ngIf="f['passageiros'].invalid && f['passageiros'].touched" class="erro">
+      O número de passageiros deve estar entre 1 e 5.
+    </div>
+
+    <!-- E-mail -->
+    <label>E-mail de Contato:</label>
+    <input type="email" formControlName="email" [ngClass]="{'invalido': f['email'].invalid && f['email'].touched}">
+    <div *ngIf="f['email'].invalid && f['email'].touched" class="erro">Insira um e-mail válido.</div>
+
+    <!-- Botão -->
+    <button type="submit" [disabled]="formulario.invalid">Enviar Reserva</button>
+  </form>
+</div>
